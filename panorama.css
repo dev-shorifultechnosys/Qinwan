@@ -1,0 +1,71 @@
+/* The arch sits to the right in both language editions. */
+.journal .panorama{
+ --lit:173 139 91;--gutter:max(7vw,(100vw - 1660px)/2);
+ position:relative;isolation:isolate;display:grid;grid-template-columns:56% 40%;
+ align-items:center;justify-content:space-between;gap:0;overflow:hidden;
+ padding:clamp(62px,4.6vw,110px) var(--gutter) 0;direction:ltr;
+ background:radial-gradient(ellipse 48% 92% at 78% 53%,rgb(var(--lit)/.64),rgb(var(--lit)/.16) 62%,transparent 100%),linear-gradient(100deg,#1e261f 5%,#2b3027 56%,#3d382c);
+ color:#fffdf8
+}
+.journal .visit.panorama{--lit:156 108 70}
+.journal .panorama>div{padding:48px 0 clamp(88px,7vw,150px);min-width:0}
+.journal .panorama:lang(ar)>div{direction:rtl;text-align:right}
+.journal .panorama :is(.bread,.crumb){position:absolute;top:24px;left:var(--gutter);right:auto;margin:0;font-size:14px;color:#fffcf5}
+.journal .panorama:lang(ar) :is(.bread,.crumb){left:calc(var(--gutter) + (100% - 2 * var(--gutter)) * .56);translate:-100% 0}
+.panorama :is(.bread,.crumb) a{border-color:#fff8}
+.panorama :is(.bread,.crumb) a:hover{color:#ffdfa6}
+.journal .panorama small,.journal .panorama h1 i{color:#f4d59f}
+.journal .panorama small:before{content:"";display:inline-block;vertical-align:middle;width:36px;height:1px;background:#d3b07c;margin-inline-end:14px}
+.journal .panorama h1{color:#fffdf8;font-size:clamp(32px,4.06vw,80px);line-height:1.09;letter-spacing:-.025em;margin-top:18px;text-wrap:balance}
+.journal .panorama h1 i{white-space:normal}
+.journal .panorama:lang(ar) h1{font-size:clamp(32px,3.8vw,74px);line-height:1.42;letter-spacing:0}
+.journal .panorama p{font-size:clamp(16px,1.24vw,21px);line-height:1.68;margin-top:22px;max-width:45ch;color:#f8f5ed}
+.journal .panorama .btn{margin-top:30px;border-color:#cba873;background:#242e24}
+.journal .panorama .btn:hover{background:#78502d}
+.panorama a:focus-visible{outline:2px solid #ffdfa6;outline-offset:4px}
+.journal .panorama>figure{
+ --radius:50% 50% 0 0 / 36% 36% 0 0;
+ position:relative;align-self:end;width:100%;height:auto;aspect-ratio: .72;
+ min-height:0;max-height:none;margin:0;overflow:visible;
+ border-radius:var(--radius);background:#464132;
+ box-shadow:-25px 0 85px rgb(var(--lit)/.24),0 0 0 1px #edcd955c
+}
+.journal .panorama>figure:before{
+ content:"";position:absolute;inset:clamp(-17px,-.88vw,-8px) clamp(-17px,-.88vw,-8px) 0;
+ border:1px solid #e7c38991;border-bottom:none;border-radius:50% 50% 0 0 / 37% 37% 0 0;
+ mask-image:linear-gradient(#000 15%,#000b 67%,transparent)
+}
+.journal .panorama>figure img{
+ position:absolute;inset:0;width:100%;height:100%;max-height:none;
+ border-radius:inherit;object-fit:cover;object-position:50% 52%;animation:none
+}
+.journal .ownHero.panorama>figure img{object-position:50% 74%}
+.journal .panorama>figure:after{
+ content:"";position:absolute;inset:0;border-radius:inherit;
+ box-shadow:inset 0 0 0 1px #f6deb04d,inset 12px 1px 22px #3e321d2e;
+ background:linear-gradient(90deg,#54422835,transparent 9%);pointer-events:none
+}
+@media(max-width:760px){
+ .journal .panorama{--gutter:6vw;display:flex;flex-direction:column;padding-top:76px;gap:38px}
+ .journal .panorama>div{width:100%;padding:0}
+ .journal .panorama :is(.bread,.crumb){font-size:13px;top:18px}
+ .journal .panorama:lang(ar) :is(.bread,.crumb){left:auto;right:var(--gutter);translate:none}
+ .journal .panorama h1,.journal .panorama:lang(ar) h1{font-size:clamp(27px,8.16vw,50px);margin-top:12px}
+ .journal .panorama p{margin-top:14px;font-size:16px;line-height:1.58}
+ .journal .panorama .btn{margin-top:20px;font-size:14px;padding:13px 16px}
+ .journal .panorama>figure{width:min(85%,390px);align-self:center}
+ .journal .ownLinks{padding-inline-end:62px}
+ .journal .ownLinks a{padding-inline:4px}
+ html[dir=rtl] body:has(.visit.panorama) #chat{left:12px;right:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ .journal .panorama>figure{animation:archEnter .95s cubic-bezier(.2,.6,.25,1) both}
+ .journal .panorama>div>:is(small,.heroNote){animation:archEnter .65s ease-out both}
+}
+@keyframes archEnter{from{opacity:.35;translate:0 12px}to{opacity:1;translate:0 0}}
+@media(min-width:761px){
+ .journal .panorama>figure{justify-self:center;max-width:max(420px,57svh,27vw)}
+ .journal .panorama:lang(ar)>div{padding-right:12%}
+ .journal .panorama:lang(ar) :is(.bread,.crumb){left:calc(var(--gutter) + (100% - 2 * var(--gutter)) * .4928)}
+ .journal .panorama:lang(ar) p{margin-inline-end:0}
+}

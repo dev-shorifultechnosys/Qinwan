@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><title>Qinwan team</title><link rel="stylesheet" href="style.css"><main class="wrap"><small>Qinwan · Local team console</small><h2>Visitor messages</h2><select aria-label="Visitor"></select><div id="messages">Waiting for visitors…</div><form><textarea required maxlength="900" placeholder="Reply"></textarea><button class="btn">Reply</button></form></main>
+<script>
+const select=document.querySelector('select'),box=document.querySelector('textarea'),feed=document.querySelector('#messages');
+async function update(message){
+ const r=await fetch('/agent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret:location.hash.slice(1),token:select.value,message})});
+ if(!r.ok){feed.textContent='Open the team URL printed by the server.';return}
+ const data=await r.json();
+ for(const id in data)if(!Array.from(select.options).some(o=>o.value===id))select.add(new Option('Visitor '+id.slice(0,8),id));
+ if(!select.value)return;
+ feed.replaceChildren(...data[select.value].map(m=>{const p=document.createElement('p');p.textContent=(m.agent?'Team':'Visitor')+' · '+m.body;return p}));
+ feed.scrollTop=feed.scrollHeight
+}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();if(select.value){update(box.value);box.value=''}};
+select.onchange=()=>update();update();setInterval(()=>update(),2000)
+</script></html>
